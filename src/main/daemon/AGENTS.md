@@ -1,5 +1,7 @@
 # AGENTS.md — Terminal Daemon
 
+Part of [Orca](../../../AGENTS.md).
+
 ## Endpoint Ownership: Who May Touch the Socket Path
 
 Two invariants govern the daemon's canonical socket path. Read this before changing anything that

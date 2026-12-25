@@ -337,3 +337,7 @@ Windows code signing sponsored/provided by [SignPath.io](https://signpath.io), c
 ## License
 
 Orca is free and open source under the [MIT License](LICENSE).
+
+## Testfoss fork
+
+This is the [testfoss](https://github.com/testfoss) fork of [stablyai/orca](https://github.com/stablyai/orca), under the same [MIT license](LICENSE). It adds a [Linux x64 build on every push](.github/workflows/testfoss.yml) and notes for coding agents. Start with [AGENTS.md](AGENTS.md) and [durable memory](durable-memory/index.md).

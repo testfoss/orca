@@ -1,5 +1,7 @@
 # AGENTS.md — Chat composer and its neighbours
 
+Part of [Orca](../../../../../../AGENTS.md).
+
 The composer never renders alone. Any change to the composer, or to anything rendered above or
 below it, must consider every component around it:
 

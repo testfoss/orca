@@ -1,5 +1,7 @@
 # E2E Tests
 
+Part of the [test guide](../AGENTS.md).
+
 ## Build and Run
 
 - `ORCA_BACKGROUND_LAUNCH=1 pnpm run test:e2e` builds with `--mode e2e`, which exposes

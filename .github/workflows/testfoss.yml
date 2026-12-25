@@ -1,0 +1,80 @@
+name: Testfoss build
+
+# Fork CI: package the Linux x64 app on every push to any branch or tag.
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# No concurrency group: a newer push must not cancel or replace an older push's build.
+
+jobs:
+  linux:
+    name: build (linux x64)
+    # Newer Ubuntu images compile native modules for x86-64-v3; stay on 24.04 like upstream.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      ORCA_BACKGROUND_LAUNCH: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - uses: ./.github/actions/install-node-dependencies
+        with:
+          native-runtime: electron
+
+      - name: Install packaging tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cpio rpm
+
+      - uses: ./.github/actions/desktop-rust-cache
+        with:
+          warm: 'true'
+
+      - uses: ./.github/actions/prepare-wayland-clipboard
+        with:
+          save-cache: 'true'
+
+      # The CLI build writes out/main entries that electron-vite replaces, so it goes first.
+      - name: Build CLI, desktop and web client
+        env:
+          ORCA_CI_MAIN_SOURCEMAPS: '0'
+        run: |
+          node config/scripts/cli-build/build-cli.mjs
+          pnpm run prepare:cli-output
+          node config/scripts/development/launch/run-electron-vite-targets-in-parallel.mjs
+          pnpm run build:web-from-renderer
+
+      - name: Build WSL guest
+        run: pnpm run build:wsl-guest
+
+      - name: Build mobile web bundle
+        run: |
+          pnpm -C mobile install --frozen-lockfile
+          pnpm run build:mobile-web
+
+      - name: Package AppImage, deb and rpm
+        env:
+          ORCA_REUSE_PREPARED_NATIVE_RUNTIME: '1'
+        run: |
+          pnpm exec electron-builder --config config/electron-builder.config.cjs --linux dir --x64 --publish never
+          node config/scripts/desktop-distribution/linux/package-linux-formats.mjs
+
+      - name: Smoke packaged CLI
+        run: node config/scripts/desktop-distribution/runtime-verification/smoke-packaged-cli.mjs --app-dir=dist/linux-unpacked
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: orca-linux-x64-${{ github.sha }}
+          path: |
+            dist/*.AppImage
+            dist/*.deb
+            dist/*.rpm
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0

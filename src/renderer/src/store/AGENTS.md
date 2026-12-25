@@ -1,5 +1,7 @@
 # Renderer store
 
+Part of [Orca](../../../../AGENTS.md).
+
 ## Choose the smallest subscription
 
 Import the hooks from [`@/store/use-app-store-keys`](./use-app-store-keys.ts). They respect the frozen snapshot of a retained view and resume from current state when it becomes live.

@@ -1,3 +1,26 @@
+# Orca (testfoss fork)
+
+Orca is a desktop, CLI, server and mobile IDE for running coding agents in parallel (Electron, React, TypeScript, Rust helpers). This repository is testfoss's public fork of [stablyai/orca](https://github.com/stablyai/orca), under the same [MIT license](LICENSE).
+
+- **Read next:** [durable memory](durable-memory/index.md) for fork decisions, CI and repository findings; [architecture](docs/ARCHITECTURE.md) for processes and where code goes.
+- **Set up and run:** `pnpm install`, `pnpm -C mobile install --frozen-lockfile`, `pnpm dev`. Needs Node 24.16+; see [development](docs/development.md).
+- **Build:** `pnpm build` (on Linux this needs Docker). Every push is packaged by [testfoss.yml](.github/workflows/testfoss.yml).
+- **Fork rule:** keep changes additive so upstream merges stay clean. Never edit `LICENSE`. Never commit `*.lmctl` team files; they hold local session state.
+
+Subproject guides:
+
+- [mobile](mobile/AGENTS.md): iOS and Android app
+- [cloud](cloud/AGENTS.md): relay and push gateway
+- [native](native/AGENTS.md): Rust, Swift and C helpers
+- [docs/site](docs/site/AGENTS.md): product documentation site
+- [tests](tests/AGENTS.md) and [tests/e2e](tests/e2e/AGENTS.md)
+- [terminal daemon](src/main/daemon/AGENTS.md), [renderer store](src/renderer/src/store/AGENTS.md), [chat composer](src/renderer/src/components/native-chat/composer/AGENTS.md)
+
+```repo-map
+repo: testfoss/orca
+fork_of: stablyai/orca
+```
+
 # Never steal focus
 
 - Run tests and agent-launched apps with `ORCA_BACKGROUND_LAUNCH=1`. Never show, focus or activate windows on the user's desktop; use CDP screenshots of hidden renderers.

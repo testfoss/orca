@@ -1,5 +1,7 @@
 # Automated App Launches
 
+Part of [Orca](../AGENTS.md). For Playwright tests, also read the [E2E guide](e2e/AGENTS.md).
+
 - Set `ORCA_BACKGROUND_LAUNCH=1` for all tests and agent-launched apps. Use
   [`orca-app.ts`](e2e/desktop/electron-fixtures/orca-app.ts) / [`orca-restart.ts`](e2e/desktop/electron-fixtures/orca-restart.ts);
   raw `electron.launch()` calls must pass the env explicitly.
