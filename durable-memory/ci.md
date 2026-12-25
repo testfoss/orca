@@ -19,3 +19,9 @@ Each run uploads `orca-linux-x64-<commit>` with an unsigned AppImage, deb and rp
 gh run list --repo testfoss/orca --workflow testfoss.yml
 gh run download <run-id> --repo testfoss/orca
 ```
+
+## Latest recorded result
+
+[Run 51814123206](https://github.com/testfoss/orca/actions/runs/51814123206) for commit `dc3025909e` passed in about 6 minutes on 2026-12-25. Its artifact is about 850 MB.
+
+Upstream's own workflows also run on pushes to `main`. On that push, Main push lint, Main blocking work guards, Mobile Checks and Cloud Verify all passed.
